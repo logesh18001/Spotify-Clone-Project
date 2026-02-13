@@ -1,24 +1,56 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Sidebar from "./components/Sidebar";
+import Player from "./components/Player";
+import Home from "./pages/Home";
+import Playlist from "./pages/Playlist";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import "./App.css";
 
 function App() {
+  const [currentSong, setCurrentSong] = useState(null);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const loggedUser = localStorage.getItem("user");
+    if (loggedUser) setUser(JSON.parse(loggedUser));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {!user ? (
+          <>
+            <Route path="/" element={<Login setUser={setUser} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </>
+        ) : (
+          <Route
+            path="/*"
+            element={
+              <div className="app">
+                <Sidebar />
+                <div className="content">
+                  <Routes>
+                    <Route
+                      path="/"
+                      element={<Home setCurrentSong={setCurrentSong} />}
+                    />
+                    <Route
+                      path="/playlist"
+                      element={<Playlist setCurrentSong={setCurrentSong} />}
+                    />
+                  </Routes>
+                </div>
+                <Player currentSong={currentSong} setCurrentSong={setCurrentSong} />
+              </div>
+            }
+          />
+        )}
+      </Routes>
+    </Router>
   );
 }
 

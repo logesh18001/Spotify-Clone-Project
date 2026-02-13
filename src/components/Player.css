@@ -1,0 +1,77 @@
+.player {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 90px;
+  background: #181818;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  color: white;
+}
+
+/* LEFT SECTION */
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 30%;
+}
+
+.player-left img {
+  border-radius: 5px;
+}
+
+/* CENTER SECTION */
+.player-center {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BUTTONS ROW */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  color: #1db954;
+}
+
+/* PLAY BUTTON BIGGER */
+.play-btn {
+  font-size: 28px;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  width: 100%;
+}
+
+.progress-bar input {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* RIGHT SECTION */
+.player-right {
+  width: 30%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
